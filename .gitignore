@@ -29,3 +29,4 @@ pnpm-debug.log*
 # Private keys
 ec2-user-demo.pem
 *.pem
+ec2-user-demo.pem
