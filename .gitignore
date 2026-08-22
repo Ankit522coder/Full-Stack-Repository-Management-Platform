@@ -25,3 +25,7 @@ pnpm-debug.log*
 !.vscode/extensions.json
 .idea/
 .DS_Store
+
+# Private keys
+ec2-user-demo.pem
+*.pem
