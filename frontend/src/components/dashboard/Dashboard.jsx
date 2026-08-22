@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from '../Navbar';
 import './dashboard.css';
+import API_BASE_URL from '../../config/api';
 
 const Dashboard = () => {
     const [repositories, setRepositories] = useState([]);
@@ -13,7 +14,7 @@ const Dashboard = () => {
 
         const fetchRepositories = async () => {
             try {
-                const response = await fetch(`http://localhost:3000/repo/user/${userId}`);
+                const response = await fetch(`${API_BASE_URL}/repo/user/${userId}`);
                 const data = await response.json();
                 setRepositories(Array.isArray(data?.repositories) ? data.repositories : []);
             } catch (error) {
@@ -24,7 +25,7 @@ const Dashboard = () => {
 
         const fetchSuggestedRepositories = async () => {
             try {
-                const response = await fetch(`http://localhost:3000/repo/all`);
+                const response = await fetch(`${API_BASE_URL}/repo/all`);
                 const data = await response.json();
                 setSuggestedRepositories(Array.isArray(data) ? data : []);
             } catch (error) {
