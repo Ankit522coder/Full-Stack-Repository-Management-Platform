@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import axios from "axios";
 import "./profile.css";
@@ -30,16 +30,16 @@ const Profile = () => {
   }, []);
 
   return (
-    <>
+    <div className="profile-shell">
       <Navbar />
-      <nav className="profile-tabs" aria-label="Repository">
+      <nav className="profile-tabs" aria-label="Profile navigation">
         <NavLink
           to="/profile"
           className={({ isActive }) =>
             `profile-tab ${isActive ? "active" : ""}`
           }
         >
-          Overview
+          <span>◌</span> Overview
         </NavLink>
 
         <NavLink
@@ -48,10 +48,25 @@ const Profile = () => {
             `profile-tab ${isActive ? "active" : ""}`
           }
         >
-          Starred Repositories
+          <span>★</span> Starred Repositories
         </NavLink>
       </nav>
 
+      <main className="profile-page-wrapper">
+        <section className="profile-identity">
+          <div className="profile-avatar">{userDetails.username?.slice(0, 1).toUpperCase()}</div>
+          <div className="profile-name"><h1>{userDetails.username}</h1><p>@{userDetails.username}</p></div>
+          <p className="profile-bio">Building useful things, one commit at a time.</p>
+          <button className="follow-btn" type="button">Follow</button>
+          <div className="follower"><span><strong>10</strong> followers</span><span><strong>3</strong> following</span></div>
+          <div className="profile-details"><span>◉ &nbsp; Developer</span><span>◷ &nbsp; Joined {userDetails.createdAt ? new Date(userDetails.createdAt).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "recently"}</span><span>✉ &nbsp; {userDetails.email || "Email hidden"}</span></div>
+        </section>
+        <section className="profile-content">
+          <div className="profile-intro"><div><p className="profile-kicker">DEVELOPER PROFILE</p><h2>Building in public</h2><p>Explore activity, repositories, and the projects shaping this developer&apos;s journey.</p></div><button className="edit-profile" type="button">Edit profile</button></div>
+          <section className="contribution-card"><div className="section-heading"><div><h2>Recent contributions</h2><p>{userDetails.username}&apos;s activity over the last year</p></div><span className="contribution-count">128 contributions</span></div><div className="heat-map-section"><HeatMapProfile /></div></section>
+          <section className="profile-summary"><div><span className="summary-icon blue">◫</span><strong>Repositories</strong><p>Projects you&apos;ve created and maintain</p></div><b>View all&nbsp; →</b><div><span className="summary-icon green">✦</span><strong>Contribution streak</strong><p>Keep showing up and shipping work</p></div><b>128 days&nbsp; →</b></section>
+        </section>
+      </main>
       <button
         onClick={() => {
           localStorage.removeItem("token");
@@ -60,33 +75,11 @@ const Profile = () => {
 
           window.location.href = "/auth";
         }}
-        style={{ position: "fixed", bottom: "50px", right: "50px" }}
         id="logout"
       >
-        Logout
+        <span>↪</span> Sign out
       </button>
-
-      <div className="profile-page-wrapper">
-        <div className="user-profile-section">
-          <div className="profile-image"></div>
-
-          <div className="name">
-            <h3>{userDetails.username}</h3>
-          </div>
-
-          <button className="follow-btn">Follow</button>
-
-          <div className="follower">
-            <p>10 Follower</p>
-            <p>3 Following</p>
-          </div>
-        </div>
-
-        <div className="heat-map-section">
-          <HeatMapProfile />
-        </div>
-      </div>
-    </>
+    </div>
   );
 };
 

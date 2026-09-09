@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import HeatMap from "@uiw/react-heat-map";
 
 // Function to generate random activity
@@ -18,10 +18,8 @@ const generateRandomActivity = (startDate, endDate) => {
 
 const getPanelColors = (maxCount) => {
     const colors = {};
-    for (let i = 0; i <= maxCount; i++) {
-        const greenValue = Math.floor((i / maxCount) * 255);
-        colors[i] = `rgb(0, ${greenValue}, 0)`;
-    }
+    const palette = ["#21262d", "#0e4429", "#006d32", "#26a641", "#39d353"];
+    for (let i = 0; i <= maxCount; i++) colors[i] = palette[Math.min(4, Math.ceil((i / Math.max(1, maxCount)) * 4))];
     return colors;
 };
 
@@ -47,7 +45,7 @@ const HeatMapProfile = () => {
             <h3>Recent Contributions</h3>
             <HeatMap
             className="HeatMapProfile"
-            style={{maxWidth:'700px', height:'200px', color:"white" }}
+            style={{maxWidth:'700px', height:'200px', color:"#8b949e" }}
             value={activityData}
             weekLabels={["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]}
             startDate={new Date("2026-01-01")}
