@@ -53,6 +53,14 @@ let element = useRoutes([
         path: "/repo",
         element: <Repo />
     }
+    ,{
+        path: "/repo/new",
+        element: <Repo />
+    },
+    {
+        path: "/repo/:id",
+        element: <Repo />
+    }
 ]);
    return element;
 

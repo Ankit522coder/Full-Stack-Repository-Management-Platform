@@ -12,7 +12,7 @@ async function createRepository(req, res) {
 
 
     try {
-        if (!name) {
+        if (!name || !name.trim()) {
             return res.status(400).json({ error: "Repository name is required!"});
         }
         if (!mongoose.Types.ObjectId.isValid(owner)){
@@ -20,12 +20,12 @@ async function createRepository(req, res) {
         }
 
         const newRepository = new Repository({
-            name,
-            description,
-            visibility,
+            name: name.trim(),
+            description: description?.trim() || "",
+            visibility: visibility !== false,
             owner,
-            content,
-            issues,
+            content: Array.isArray(content) ? content : [],
+            issues: Array.isArray(issues) ? issues : [],
         });
 
         const result = await newRepository.save();
@@ -60,10 +60,18 @@ async function fetchRepositoryById(req, res) {
     const { id } = req.params;
 
     try {
-        const repository = await Repository.findById({ _id: id })
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ error: "Invalid repository ID!" });
+        }
+
+        const repository = await Repository.findById(id)
             .populate("owner")
             .populate("issues")
         ;
+
+        if (!repository) {
+            return res.status(404).json({ error: "Repository not found!" });
+        }
 
         res.json(repository);
 
@@ -110,7 +118,7 @@ async function fetchRepositoriesForCurrentUser(req, res) {
 
 async function updateRepositoryById(req, res) {
     const { id } = req.params;
-    const { content, description } = req.body;
+    const { name, content, description, visibility } = req.body;
 
     try {
         const repository = await Repository.findById(id);
@@ -119,8 +127,15 @@ async function updateRepositoryById(req, res) {
             return res.status(404).json({ error: "Repository not found!" });
         }
 
-        repository.content.push(content);
-        repository.description = description;
+        if (name !== undefined) {
+            if (!name.trim()) {
+                return res.status(400).json({ error: "Repository name cannot be empty!" });
+            }
+            repository.name = name.trim();
+        }
+        if (description !== undefined) repository.description = description.trim();
+        if (visibility !== undefined) repository.visibility = Boolean(visibility);
+        if (Array.isArray(content)) repository.content = content;
 
         const updatedRepository = await repository.save();
 
@@ -141,6 +156,8 @@ async function deleteRepositoryById(req, res) {
         if (!repository) {
             return res.status(404).json({ error: "Repository not found!" });
         }
+
+        await Issue.deleteMany({ repository: id });
 
         res.json({ message: "Repository deleted successfully!" });
 

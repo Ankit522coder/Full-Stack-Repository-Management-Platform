@@ -3,7 +3,7 @@ const issueController = require("../controllers/issueController");
 
 const issueRouter = express.Router();
 
-issueRouter.get("/issues/all", issueController.getAllIssues);
+issueRouter.get("/issues/all/:id", issueController.getAllIssues);
 issueRouter.post("/issues", issueController.createIssue);
 issueRouter.put("/issues/:id", issueController.updateIssueById);
 issueRouter.delete("/issues/:id", issueController.deleteIssueById);

@@ -113,14 +113,14 @@ async function getUserProfile(req, res) {
 
 async function updateUserProfile(req, res) {
     const userId = req.params.id;
-    const { username, email } = req.body;
+    const { username, email, password } = req.body;
 
     try {
         await connectClient();
         const db = client.db();
         const usersCollection = db.collection("users");
         
-        let updateFields = { email};
+        let updateFields = { username, email };
         if (password) {
             const salt = await bcrypt.genSalt(10);
             const hashedPassword = await bcrypt.hash(password, salt);
@@ -134,11 +134,12 @@ async function updateUserProfile(req, res) {
             { $set: updateFields },
             { returnDocument: "after" }
         );
-        if (!result.value){
+        const updatedUser = result.value || result;
+        if (!updatedUser || !updatedUser._id){
             return res.status(404).json({ message: "User not found" });
         }
 
-        res.send(result.value);
+        res.send(updatedUser);
     } catch (err) {
         console.error("Error during updating user profile : ", err.message);
         res.status(500).send("Server error");
