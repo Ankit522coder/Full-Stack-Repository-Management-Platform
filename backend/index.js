@@ -85,7 +85,9 @@ function startServer() {
   const port = process.env.PORT || 3000;
   const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
     .split(",")
-    .map((origin) => origin.trim());
+    .map((origin) => origin.trim())
+    .concat("https://apna-github-frontend-0h8y.onrender.com")
+    .filter((origin, index, origins) => origins.indexOf(origin) === index);
 
   app.use(bodyParser.json());
   app.use(express.json());
