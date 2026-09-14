@@ -6,6 +6,11 @@ import API_BASE_URL from '../../config/api';
 
 const Dashboard = () => {
     const navigate = useNavigate();
+    const currentDate = new Intl.DateTimeFormat('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+    }).format(new Date()).toUpperCase();
     const [repositories, setRepositories] = useState([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [suggestedRepositories, setSuggestedRepositories] = useState([]);
@@ -57,7 +62,7 @@ const Dashboard = () => {
                     {repositories.slice(0, 5).map((repo) => <a className="recent-repo" href="#repositories" key={repo._id}>◼ {repo.name}</a>)}
                 </aside>
                 <main className="dashboard-main">
-                    <section className="welcome-row"><div><p className="eyebrow">MONDAY, SEPTEMBER 15</p><h1>Good afternoon, developer</h1><p className="muted">Here&apos;s what&apos;s happening with your code today.</p></div><button className="green-button" type="button" onClick={() => navigate('/repo/new')}>＋ New repository</button></section>
+                    <section className="welcome-row"><div><p className="eyebrow">{currentDate}</p><h1>Good afternoon, developer</h1><p className="muted">Here&apos;s what&apos;s happening with your code today.</p></div><button className="green-button" type="button" onClick={() => navigate('/repo/new')}>＋ New repository</button></section>
                     <section className="stats-row" aria-label="Workspace statistics"><div><span>Repositories</span><strong>{repositories.length}</strong></div><div><span>Contributions</span><strong>128</strong></div><div><span>Pull requests</span><strong>12</strong></div><div><span>Issues</span><strong>8</strong></div></section>
                     <section className="pulse-panel"><div className="pulse-copy"><span className="pulse-icon">✦</span><div><h2>Your contribution pulse</h2><p className="muted">You&apos;ve made <strong>128 contributions</strong> in the last year. Keep the momentum going.</p></div></div><div className="contribution-grid" aria-label="Contribution activity">{contributionLevels.map((level, index) => <span className={`level-${level}`} key={`${level}-${index}`}></span>)}</div><div className="pulse-footer"><span>Less</span><i className="level-0"></i><i className="level-1"></i><i className="level-2"></i><i className="level-3"></i><i className="level-4"></i><span>More</span></div></section>
                     <div className="content-grid">
