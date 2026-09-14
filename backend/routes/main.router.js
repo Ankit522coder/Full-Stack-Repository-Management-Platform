@@ -13,4 +13,8 @@ mainRouter.get("/", (req, res) => {
     res.send("Welcome!");
 });
 
+mainRouter.get("/health", (req, res) => {
+    res.json({ status: "ok" });
+});
+
 module.exports = mainRouter;

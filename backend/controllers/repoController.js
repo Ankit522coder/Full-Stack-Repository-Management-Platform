@@ -189,6 +189,42 @@ async function toggleVisibilityById(req, res) {
     }
 };
 
+async function listRepositoryFiles(req, res) {
+    try {
+        const repository = await Repository.findById(req.params.id).select("files");
+        if (!repository) return res.status(404).json({ error: "Repository not found!" });
+        res.json(repository.files || []);
+    } catch (err) {
+        console.error("Error during fetching repository files: ", err.message);
+        res.status(500).json({ error: "Server error" });
+    }
+}
+
+async function addRepositoryFile(req, res) {
+    const { name, content = "", type = "text" } = req.body;
+    const normalizedName = typeof name === "string" ? name.trim() : "";
+
+    if (!normalizedName) return res.status(400).json({ error: "File name is required!" });
+    if (normalizedName.includes("..") || normalizedName.startsWith("/")) {
+        return res.status(400).json({ error: "File path is invalid!" });
+    }
+    if (typeof content !== "string") return res.status(400).json({ error: "File content must be text!" });
+
+    try {
+        const repository = await Repository.findById(req.params.id);
+        if (!repository) return res.status(404).json({ error: "Repository not found!" });
+        const existingFile = (repository.files || []).find((file) => file.path === normalizedName);
+        if (existingFile) return res.status(409).json({ error: "A file with this name already exists!" });
+
+        repository.files.push({ name: normalizedName.split("/").pop(), path: normalizedName, content, type });
+        await repository.save();
+        res.status(201).json({ message: "File added successfully!", file: repository.files[repository.files.length - 1] });
+    } catch (err) {
+        console.error("Error during adding repository file: ", err.message);
+        res.status(500).json({ error: "Server error" });
+    }
+}
+
 
 
 
@@ -200,5 +236,7 @@ module.exports = {
     fetchRepositoriesForCurrentUser,
     updateRepositoryById,
     deleteRepositoryById,
-    toggleVisibilityById
+    toggleVisibilityById,
+    listRepositoryFiles,
+    addRepositoryFile
 };

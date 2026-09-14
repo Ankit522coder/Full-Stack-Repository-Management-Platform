@@ -15,6 +15,15 @@ const RepositorySchema = new Schema({
             type: String,
         }
     ],
+    files: [
+        {
+            name: { type: String, required: true },
+            path: { type: String, required: true },
+            content: { type: String, default: "" },
+            type: { type: String, default: "text" },
+            updatedAt: { type: Date, default: Date.now },
+        }
+    ],
     visibility: {
         type: Boolean,
     },

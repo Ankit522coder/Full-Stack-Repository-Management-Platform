@@ -11,5 +11,7 @@ repoRouter.get("/repo/:id", repoController.fetchRepositoryById);
 repoRouter.put("/repo/update/:id", repoController.updateRepositoryById);
 repoRouter.delete("/repo/delete/:id", repoController.deleteRepositoryById);
 repoRouter.patch("/repo/toggle/:id", repoController.toggleVisibilityById);
+repoRouter.get("/repo/:id/files", repoController.listRepositoryFiles);
+repoRouter.post("/repo/:id/files", repoController.addRepositoryFile);
 
 module.exports = repoRouter;
