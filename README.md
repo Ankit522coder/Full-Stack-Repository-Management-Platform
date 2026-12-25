@@ -281,6 +281,6 @@ node index.js revert <commitID>
 
 **Ankit**
 
-- GitHub: [https://github.com/Ankit522coder](https://github.com/Ankit522coder)
-- LinkedIn: **TODO — add profile URL**
-- Email: **TODO — add email address**
+- [GitHub](https://github.com/Ankit522coder)
+- [LinkedIn](https://www.linkedin.com/feed/foryou/)
+- [Email](sagarnain18131421@gmail.com)
