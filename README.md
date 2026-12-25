@@ -1,4 +1,4 @@
-��﻿# Apna GitHub
+# Apna GitHub
 
 ![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=111111)
@@ -283,5 +283,4 @@ node index.js revert <commitID>
 
 - GitHub: [https://github.com/Ankit522coder](https://github.com/Ankit522coder)
 - LinkedIn: **TODO — add profile URL**
-- Email: **TODO — add email address** 
- 
+- Email: **TODO — add email address**
